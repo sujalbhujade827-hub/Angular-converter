@@ -1,23 +1,22 @@
 import { TestBed } from '@angular/core/testing';
-import { App } from './app';
+import { AppComponent } from './app.config';
 
-describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    }).compileComponents();
-  });
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
+describe('Converter Application Tests', () => {
+  
+  // Test 1: Normal math validation
+  it('should convert 100 USD to INR correctly', () => {
+    const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    
+    app.convertCurrency(100, 'INR');
+    expect(app.result).toBe(8350);
   });
-
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, angular-converter');
+// test 2:handling validation
+  it('should catch negative amounts gracefully', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.componentInstance;
+    
+    app.convertCurrency(-25, 'EUR');
+    expect(app.result).toBe('Invalid amount');
   });
 });
